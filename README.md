@@ -32,18 +32,16 @@ It prints one JSON block with the repo commit, both timezone test results,
 ## Reproduce with Docker
 
 ```bash
-docker run --rm ghcr.io/janzong/agent-lab-trust:main
+docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:9bbb4da3ba2c5b60b23b531ae65b48ec9b687e214e5b0f2dcc2d545986aa99cc
 ```
 
 No Python setup required; the image runs the same one-command reproduction.
-The image digest is shown in the `Digest:` line of the container workflow run
-for the same commit. Pin a release with
-`docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:<digest>`; tag names can
-move, while a forge-verified digest identifies one exact image. The separate
-`v0.1.0` digest and its 22-test snapshot are recorded in
-[`docs/release/v0.1.0.md`](docs/release/v0.1.0.md). A locally cached image is
-not registry evidence: verify the digest in the container workflow output or
-your registry.
+This digest is the registry index built from commit `8237364`; it reproduced
+46 tests under both timezones and the same four hashes on 2026-12-18. The
+separate `v0.1.0` digest and its 22-test snapshot are recorded in
+[`docs/release/v0.1.0.md`](docs/release/v0.1.0.md). If a newer commit lands,
+use the `Digest:` line from its container workflow run. A locally cached image
+is not registry evidence: pull by digest or verify the digest in your registry.
 
 ## Run
 

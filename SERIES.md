@@ -15,7 +15,7 @@ Underlying method package: <https://github.com/janzong/agent-lab-method>.
 ## Reproduce
 
 ```bash
-docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:a5a170b2b2801bd61ff9c189c8f391323cfd8e8ca4e236f049abeaf85e97a28f
+docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:9bbb4da3ba2c5b60b23b531ae65b48ec9b687e214e5b0f2dcc2d545986aa99cc
 ```
 
 or `bash scripts/reproduce.sh`.
