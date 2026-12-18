@@ -4,7 +4,9 @@ Part of the **agent trust series**: [SERIES.md](SERIES.md) — write it down →
 
 [![reproduce](https://github.com/janzong/agent-lab-trust/actions/workflows/reproduce.yml/badge.svg)](https://github.com/janzong/agent-lab-trust/actions/workflows/reproduce.yml)
 
-Local-first, read-only agent run validator.
+Local-first agent run validator. The `validate`, `report`, `audit`, and
+`policy-check` commands are read-only; the separate `LearnerStore` helper can
+write explicit JSON metadata when called by application code.
 
 It does three things:
 
@@ -30,13 +32,18 @@ It prints one JSON block with the repo commit, both timezone test results,
 ## Reproduce with Docker
 
 ```bash
-docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:a5a170b2b2801bd61ff9c189c8f391323cfd8e8ca4e236f049abeaf85e97a28f
+docker run --rm ghcr.io/janzong/agent-lab-trust:main
 ```
 
-No Python setup required; the image runs the same one-command reproduction. The digest above is
-pinned so a local registry cache cannot serve a different build. The `rc2` **tag** is *not* the
-same build: it still resolves to the pre-audit snapshot (13 tests, no governance audit) — use the
-pinned digest above for the current build.
+No Python setup required; the image runs the same one-command reproduction.
+The image digest is shown in the `Digest:` line of the container workflow run
+for the same commit. Pin a release with
+`docker run --rm ghcr.io/janzong/agent-lab-trust@sha256:<digest>`; tag names can
+move, while a forge-verified digest identifies one exact image. The separate
+`v0.1.0` digest and its 22-test snapshot are recorded in
+[`docs/release/v0.1.0.md`](docs/release/v0.1.0.md). A locally cached image is
+not registry evidence: verify the digest in the container workflow output or
+your registry.
 
 ## Run
 

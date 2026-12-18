@@ -1,4 +1,8 @@
-"""Minimal local store for synthetic learner records."""
+"""Writable JSON store for explicit synthetic learner records.
+
+The ``validate`` and ``report`` commands remain read-only and do not use this
+module.
+"""
 
 from __future__ import annotations
 
